@@ -15,11 +15,13 @@ mkdir("output")
 
 library(flextable)
 library(FLa4a)
-library(FLWG)
+taf.library(FLWG) # if the package is installed by SOFTWARE.bib
+# library(FLWG) # if the package is installed in your environment
 
 # LOAD model results
 load("model/model.rda")
 load("model/forecast.rda")
+load("data/data.rda")
 
 # SET dims
 y0 <- dims(run)$minyear
@@ -32,9 +34,6 @@ ay <- ac(y + 2)
 
 # RUN with input catch
 run_input <- transform(stk, stock.n=stock.n(fit), harvest=harvest(fit))
-
-# SIMULATION run
-run_sim <- stk + sim
 
 # SAVE output
 save(run, run_input, run_sim, futs, refpts, file="output/output.rda", compress="xz")

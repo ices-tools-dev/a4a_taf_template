@@ -13,14 +13,21 @@
 library(icesSAG)
 library(FLasher)
 
-# --- SAG
+# LOAD model results
+load("model/model.rda")
+load("model/forecast.rda")
+load("data/data.rda")
+
+iy <- range(stk)["maxyear"]
+y0 <- range(stk)["minyear"]
 
 # GET advice forecast
-fut <- futs$advice
+fut <- window(futs$advice, end=iy)
 
-# GET uncertainty metrics
-metsci <- lapply(metrics(run_sim, metrics=list(Rec=rec, SSB=ssb, F=fbar)), 
-  FLQuantPoint)
+# DATA
+fishdata <- stockFishdata(seq(y0, iy))
+
+# --- SAG
 
 # INFO {{{
 info <- stockInfo(StockCode="ple.27.420", AssessmentYear=iy,
@@ -69,54 +76,40 @@ info <- stockInfo(StockCode="ple.27.420", AssessmentYear=iy,
 # DEBUG
 info$StockCategory <- 1
 
-# DATA
-fishdata <- stockFishdata(seq(y0, iy))
-
-# LAST year
-n <- length(fishdata$Year)
-# YEARS 1:n
-i <- seq(n - 1)
-
 # Recruitment
-fishdata$Recruitment[i] <- c(median(metsci$Rec))
-fishdata$Recruitment[n] <- c(iter(rec(fut)[, ac(iy)], 1))
-fishdata$Low_Recruitment[i] <- c(lowq(metsci$Rec))
-fishdata$High_Recruitment[i] <- c(uppq(metsci$Rec))
+fishdata$Recruitment <- c(iterMedians(rec(fut)))
+fishdata$Low_Recruitment <- c(iterProb(rec(fut), 0.025))
+fishdata$High_Recruitment <- c(iterProb(rec(fut), 0.975))
 
 # TBiomass
-fishdata$TBiomass[i] <- c(stock(run))
+fishdata$TBiomass <- c(iterMedians(stock(fut)))
 
 # StockSize: ssb(fit)
-fishdata$StockSize <- c(mean(metsci$SSB))
-fishdata$Low_StockSize <- c(lowq(metsci$SSB))
-fishdata$High_StockSize <- c(uppq(metsci$SSB))
-
-# StockSize iy: sagfut
-# fishdata$StockSize[n] <- c(ssb(fut)[, ac(iy)])
+fishdata$StockSize <- c(iterMedians(ssb(fut)))
+fishdata$Low_StockSize <- c(iterProb(ssb(fut), 0.025))
+fishdata$High_StockSize <- c(iterProb(ssb(fut), 0.975))
 
 # Landings (obs)
-fishdata$Landings[i] <- c(landings(stk))
+fishdata$Landings <- c(landings(stk))
 
 # Discards (model + obs)
 # Observed discards
-fishdata$Discards[i] <- c(discards(stk))
+fishdata$Discards <- c(discards(stk))
 
 # Catches (obs)
-fishdata$Catches[i] <- c(catch(stk))
+fishdata$Catches <- c(catch(stk))
 
 # FishingPressure
-fishdata$FishingPressure[i] <- c(mean(metsci$F)[,-n])
-fishdata$Low_FishingPressure[i] <- c(lowq(metsci$F)[,-n])
-fishdata$High_FishingPressure[i] <- c(uppq(metsci$F)[,-n])
-# TODO: fishdata$FishingPressure_Landings[i] <- c(Fwanted(fit))
-# TODO: fishdata$FishingPressure_Discards[i] <- c(Funwanted(fit))
+fishdata$FishingPressure <- c(iterMedians(fbar(fut)))
+fishdata$Low_FishingPressure <- c(iterProb(fbar(fut), 0.025))
+fishdata$High_FishingPressure <- c(iterProb(fbar(fut), 0.975))
 
 # XML
 
 xmlfile <- createSAGxml(info, fishdata)
 
 # SAVE to file
-cat(xmlfile, file="output/ple_27_420.xml")
+cat(xmlfile, file="output/ple4.xml")
 
 # UPLOAD 
 # options(icesSAG.use_token = TRUE)

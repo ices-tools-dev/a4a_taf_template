@@ -15,19 +15,21 @@ mkdir("data")
 
 library(FLCore)
 
-# LOAD example data
-
-data(ple4)
-data(ple4.indices)
+# LOAD data
+load("boot/data/ple4_stock.RData")
+load("boot/data/ple4_idx.RData")
 
 # SUBSET
 stk <- window(ple4, start=1990)
 idx <- window(ple4.indices[c(2,3,5)], start=1990)
 
-# BUILD (fake) refpts
-refpts <- FLPar(Btrigger=483000, Fmsy=0.22, Blim=350000, Bpa=483000,
-  Flim=0.30, Fpa=0.22, lFmsy=0.18, uFmsy=0.22)
+# BUILD refpts
+rp <- read.csv("boot/data/reference_points.csv")
+refpts <- FLPar(Btrigger=rp$Btrigger, Fmsy=rp$Fmsy, Blim=rp$Blim, Bpa=rp$Bpa, Flim=rp$Flim, Fpa=rp$Fpa, lFmsy=rp$lFmsy, uFmsy=rp$uFmsy)
+
+# LOAD tac
+tacs <- read.csv("boot/data/tac.csv")
 
 # SAVE
 
-save(stk, idx, refpts, file="data/data.rda", compress="xz")
+save(stk, idx, refpts, tacs, file="data/data.rda", compress="xz")

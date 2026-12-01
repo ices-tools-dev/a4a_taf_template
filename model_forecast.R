@@ -10,23 +10,13 @@
 # Before: model/model.rda
 # After:
 
-
-library(FLasher)
-
-# SETTINGS
-set.seed(697)
-dy <- dims(run)$maxyear
-iy <- dy + 1
-ay <- iy + 1
-fy <- ay + 1
-
 # -- SETUP assumptions
 
 # TAC current year (iy)
-tac <- FLQuant(110000, dimnames=list(age='all', year=iy), units="tonnes")
+tac <- FLQuant(mean(tacs$TAC), dimnames=list(age='all', year=iy), units="tonnes")
 
 # Advice current year (iy)
-advice <- FLQuant(110000, dimnames=list(age='all', year=iy), units="tonnes")
+advice <- FLQuant(mean(tacs$TAC), dimnames=list(age='all', year=iy), units="tonnes")
 
 # GEOMEAN recruitment but last year
 rec0gm <- exp(mean(log(window(rec(run), end=-1))))
