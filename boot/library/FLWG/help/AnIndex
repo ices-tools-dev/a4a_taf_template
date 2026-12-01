@@ -1,0 +1,11 @@
+.median_mad	dot-median_mad
+as_flextable	as_flextable
+as_flextable,FLQuant-method	as_flextable
+as_flextable,FLQuantPoint-method	as_flextable
+as_flextable,FLQuants-method	as_flextable
+as_flextable-methods	as_flextable
+catch_options	catch_options
+flex_catch_options	flex_catch_options
+format_catch_options	format_catch_options
+interim_table	interim_table
+table_numbers	table_numbers
