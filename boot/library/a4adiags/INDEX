@@ -1,0 +1,20 @@
+a4aBioidx               Compute observed and expected biomass indices
+                        from a4a fits
+a4ahcxval               Compute a retrospective hindcast
+                        cross-validation of a4a stock and indices
+mase2                   Adjusted mase function for dealing with NAs
+plotRunstest,FLQuant,FLQuant-method
+                        Plot the runs test result for a single FLQuant
+                        time series
+plotRunstest,a4aFitSA,FLIndices-method
+                        Plot the runs test result for one or more time
+                        series
+plotXval2               Plot of FLIndices cross-validation by
+                        retrospective hindcast
+plota4aBioidx           Plot observed and expected biomass indices from
+                        a4a fits
+retro                   Retrospective Analysis for FLa4a Assessments
+runstest,a4aFitSA,FLIndices-method
+                        Computes Runs Test p-values
+sol274                  Data from the 2020 ICES stock assessment of
+                        North Sea sole (sol.27.4)

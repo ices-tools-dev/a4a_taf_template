@@ -1,0 +1,29 @@
+import("methods")
+import("ggplot2")
+import("FLCore")
+import("ggplotFL")
+import("FLasher")
+import("FLa4a")
+import("foreach")
+import("data.table")
+importFrom("stats", "as.formula", "setNames", "terms")
+importFrom("utils", "data")
+
+export(
+  "a4aBioidx",
+  "a4ahcxval",
+  "mase2",
+  "plota4aBioidx",
+  "plotXval2",
+  "plota4aBioidx",
+  "retro"
+)
+ 
+exportMethods(
+  "plotRunstest",
+  "runstest",
+  "retro",
+  "mohn"
+) 
+
+exportClasses(a4aRetro)

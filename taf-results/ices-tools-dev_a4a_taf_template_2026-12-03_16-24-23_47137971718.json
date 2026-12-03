@@ -1,0 +1,23 @@
+{
+  "repository": "ices-tools-dev_a4a_taf_template",
+  "timestamp": "2026-12-03T16:24:23",
+  "taf_version": "4.4.0",
+  "qctaf_version": "1.0.0",
+  "github_sha": "02b86c25c465a97807ec4077edafb882589ec326",
+  "github_run_id": "47137971718",
+  "dependencies": {
+    "missing": "FLWG",
+    "failed": "FLWG"
+  },
+  "boot_passed": true,
+  "runs_passed": false,
+  "script_status": {
+    "data.R": true,
+    "model.R": false,
+    "output.R": false,
+    "report.R": false
+  },
+  "collected_directories": ["boot/data", "data", "model", "output", "report"],
+  "results_directory": "taf-results",
+  "passed": false
+}
