@@ -118,24 +118,7 @@ taf.png("model_stock_uncertainty.png")
 print(plot(run_sim))
 dev.off()
 
-# CHECK changes in CV by year
-plot(iterCVs(ssb(run_sim)) %/% iterCVs(ssb(run_sim))[,1]) +
-  geom_hline(yintercept=1, linetype="dashed", color="red") +
-  ylab("CV ratio")
+# RUN stuff
+source("report_diagnostics_std.R")
+source("report_diagnostics_ext.R")
 
-plot(iterCVs(rec(run_sim)) %/% iterCVs(rec(run_sim))[,1]) +
-  geom_hline(yintercept=1, linetype="dashed", color="red") +
-  ylab("CV ratio")
-
-# PLOT retrospective results
-taf.png("model_retro.png")
-print(plot(retros))
-dev.off()
-
-# PLOT hindcasting indices
-taf.png("model_hindcast_indices.png")
-print(plotXval(idx, hind_idx) +
-  guides(colour = guide_legend(nrow = 1)))
-dev.off()
-
-# }}}

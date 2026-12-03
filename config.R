@@ -34,6 +34,6 @@ ay <- iy + 1 #
 fy <- ay + 1 #
 
 set.seed(697)
-its <- 500
+its <- 25
 nyr <- 5
 nsq <- 3

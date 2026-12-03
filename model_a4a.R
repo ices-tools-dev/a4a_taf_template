@@ -46,7 +46,7 @@ fit <- sca(stk, idx, fmodel=fmod, qmodel=qmod, srmodel=srmod, n1model=n1mod)
 # deterministic
 run <- stk + fit
 
-# stochastic
+# stochastic (estimation error only)
 run_sim <- stk + simulate(fit, its)
 
 #--------------------------------------------------------------------
@@ -78,10 +78,17 @@ hind <- a4ahcxval(stk, idx, nyears = nyr, nsq = nsq,
 
 hind_idx <- hind$indices
 
+# RUN self test
+fits0 <- simulate(fit, its, obserror=TRUE)
+stks0 <- stk + fits0
+idxs0 <- idx + fits0
+stfit <- sca(stks0, idxs0, , fmodel=fmod, qmodel=qmod, srmodel=srmod, n1model=n1mod)
+ststk <- stks0 + stfit
+
 #--------------------------------------------------------------------
 ## model output
 #--------------------------------------------------------------------
-save(stk, idx, fit, run, resid, hind_idx, run_sim, diags_catch, refpts, retros, file = "model/model.rda", compress = "xz")
+save(stk, idx, fit, run, resid, hind_idx, run_sim, diags_catch, refpts, retros, ststk, file = "model/model.rda", compress = "xz")
 
 # -- McMC
 
