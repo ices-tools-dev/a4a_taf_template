@@ -10,14 +10,7 @@
 # Before:
 # After:
 
-library(TAF)
 mkdir("report")
-
-library(FLa4a)
-library(ggplotFL)
-library(patchwork)
-library(ggrepel)
-library(icesAdvice)
 
 # LOAD model results
 load("model/model.rda")
@@ -136,23 +129,7 @@ plot(iterCVs(rec(run_sim)) %/% iterCVs(rec(run_sim))[,1]) +
 
 # PLOT retrospective results
 taf.png("model_retro.png")
-print(plot(run_sim, retros[-1], metrics=list(SSB=ssb, `bar(F)`=fbar, Recruits=rec)) +
-  guides(colour = guide_legend(nrow = 1)) +
-  scale_colour_flr(labels=c(paste(dy, '(final)'),
-    seq(dy - 1, dy - length(retros) +  1))) +
-  scale_y_continuous(expand = expansion(mult = c(0.05, 0.15)),
-    labels=scales::label_comma()) +
-  geom_text(data=data.frame(qname=factor(c("Rec", "SSB", "bar(F)"),
-    levels=c("Rec", "SSB", "bar(F)")),
-    label=paste0("\"Mohn\"*\"'\"*\"s\"~rho == ", c(
-      round(mohn(mohnMatrix(retros, 'rec')), 2),
-      round(mohn(mohnMatrix(retros, 'ssb')), 2),
-      round(mohn(mohnMatrix(retros, 'fbar')), 2)))),
-    aes(x=Inf, y=Inf, label=label),
-    vjust=1.5, hjust=1.1, size=4, parse=TRUE,
-    inherit.aes = FALSE) +
-    theme(legend.box.spacing=unit(2, "pt"),
-      legend.margin=margin(0, 0, 0, 0)))
+print(plot(retros))
 dev.off()
 
 # PLOT hindcasting indices

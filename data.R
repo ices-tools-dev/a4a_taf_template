@@ -10,10 +10,11 @@
 # Before:
 # After:
 
-library(TAF)
-mkdir("data")
+## call session config
+source("config.R")
 
-library(FLCore)
+##
+mkdir("data")
 
 # LOAD data
 load("boot/data/ple4_stock.RData")

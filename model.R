@@ -17,24 +17,9 @@
 #   - sim: simulated fit, a4aFitSA
 #   - diags_catch: catch diagnostics, a4aFitCatchDiagn
 
-library(TAF)
-library(FLasher)
-library(FLa4a)
-library(a4adiags)
-library(icesAdvice)
 
 mkdir("model")
 load("data/data.rda")
-
-# SETTINGS
-set.seed(697)
-dy <- dims(stk)$maxyear
-iy <- dy + 1
-ay <- iy + 1
-fy <- ay + 1
-its <- 500
-nyr <- 5
-nsq <- 3
 
 # RUN stuff
 source("model_a4a.R")

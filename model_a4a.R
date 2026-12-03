@@ -1,23 +1,27 @@
+#====================================================================
 # model.R - Run analysis, write model results
 # a4a_taf_template/model.R
-
-# Authors: Ernesto JARDIM <ernesto.jardim@ipma.pt>
+#
+## Authors: Ernesto JARDIM <ernesto.jardim@ipma.pt>
 #          Colin MILLAR <colin.millar@ices.dk>
 #          Iago MOSQUEIRA <iago.mosqueira@wur.nl>
 #
 # Distributed under the terms of the EUPL-1.2
-
-# Before: data/data.rda
-
-# After: model/model.rda
+#
+## Before: data/data.rda
+#
+## After: model/model.rda
 #   - fit: model fit, a4aFitSA
 #   - resid: git residuals, a4aFitResiduals
 #   - hind_idx: hindcasted indices, list (FLIndices)
 #   - retros: retrospective runs, FLStocks
 #   - sim: simulated fit, a4aFitSA
 #   - diags_catch: catch diagnostics, a4aFitCatchDiagn
+#====================================================================
 
-# -- SET submodels
+#--------------------------------------------------------------------
+## model setup
+#--------------------------------------------------------------------
 
 # F model
 fmod <- ~ s(age, k = 6) + s(year, k=12) + ti(age, year, k = c(4, 10))
@@ -31,33 +35,31 @@ n1mod <- ~s(age, k = 3)
 # Q model
 qmod <- list(~s(age, k = 6), ~s(age, k = 5), ~s(age, k = 6))
 
-# -- FIT model
+#--------------------------------------------------------------------
+## model fit
+#--------------------------------------------------------------------
 
 fit <- sca(stk, idx, fmodel=fmod, qmodel=qmod, srmodel=srmod, n1model=n1mod)
 
 # OUTPUT run
 
+# deterministic
 run <- stk + fit
 
-# -- RUN retrospective
+# stochastic
+run_sim <- stk + simulate(fit, its)
 
-retros <- retro(stk = stk, idxs = idx, fit = fit, peels = 5)
-
-# -- RUN hindcast analysis
-
-library(doFuture)
-plan(multisession, workers = 3)
-
-hind <- a4ahcxval(stk, idx, nyears = nyr, nsq = nsq,
-  fmodel=fmod, qmodel=qmod, srmodel=srmod, n1model=n1mod)
-
-hind_idx <- hind$indices
-
-# -- DIAGNOSE model
+#--------------------------------------------------------------------
+## model check
+#--------------------------------------------------------------------
 
 # CHECK convergence
 fitSumm(fit)['convergence',]
 fitSumm(fit)['maxgrad',]
+
+#--------------------------------------------------------------------
+## model diagnostics
+#--------------------------------------------------------------------
 
 # COMPUTE residuals
 resid <- residuals(fit, stk, idx)
@@ -65,12 +67,21 @@ resid <- residuals(fit, stk, idx)
 # COMPUTE catch diagnostics
 diags_catch <- computeCatchDiagnostics(fit, stk)
 
-# RUN simulation
-run_sim <- stk + simulate(fit, its)
+# RUN retrospective
 
-# SAVE model output
-save(stk, idx, fit, run, resid, hind_idx, run_sim, diags_catch, refpts, retros,
-  file = "model/model.rda", compress = "xz")
+retros <- retro(fit, stk = stk, idxs = idx, peels = 5)
+
+# RUN hindcast analysis
+
+hind <- a4ahcxval(stk, idx, nyears = nyr, nsq = nsq,
+  fmodel=fmod, qmodel=qmod, srmodel=srmod, n1model=n1mod)
+
+hind_idx <- hind$indices
+
+#--------------------------------------------------------------------
+## model output
+#--------------------------------------------------------------------
+save(stk, idx, fit, run, resid, hind_idx, run_sim, diags_catch, refpts, retros, file = "model/model.rda", compress = "xz")
 
 # -- McMC
 

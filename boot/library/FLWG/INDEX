@@ -1,0 +1,6 @@
+as_flextable            Convert FLR objects to flextable tables
+catch_options           Catch options data for ICES advice tables
+flex_catch_options      Flextable of catch options
+format_catch_options    ICES format for catch options flextables
+interim_table           Interim year table
+table_numbers           Format numbers for report tables

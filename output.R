@@ -10,13 +10,7 @@
 # Before: data/data.rda, model/model.rda
 # After: output/output.rda
 
-library(TAF)
 mkdir("output")
-
-library(flextable)
-library(FLa4a)
-taf.library(FLWG) # if the package is installed by SOFTWARE.bib
-# library(FLWG) # if the package is installed in your environment
 
 # LOAD model results
 load("model/model.rda")
